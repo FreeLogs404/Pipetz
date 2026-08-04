@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ВЕКТОР-СИТИ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="stage"></div>
+<div id="cross"><i></i><b></b></div>
+<div id="scope"></div>
+<div id="cutbarT"></div><div id="cutbarB"></div>
+<div id="subs"></div>
+<div id="fade"></div>
+
+<div id="hud">
+  <div id="vignette"></div>
+  <div id="flash"></div>
+  <div id="brand"><i></i>ВЕКТОР‑СИТИ<span>СОЛНЕЧНЫЙ ДЕНЬ · 14:20</span></div>
+  <div id="district"></div>
+  <div id="mission" class="hidden"></div>
+  <div id="hints">
+    <span><kbd>E</kbd>выйти/сесть</span><span><kbd>ПКМ</kbd>прицел</span><span><kbd>1‑5</kbd>оружие</span>
+    <span><kbd>C</kbd>камера</span><span><kbd>F</kbd>фары</span><span><kbd>H</kbd>гудок</span>
+    <span><kbd>M</kbd>звук</span><span><kbd>F2</kbd>конструктор</span><span><kbd>ESC</kbd>пауза</span>
+  </div>
+  <div id="money">$ 000000</div>
+  <div id="hpWrap"><i id="hpBar"></i></div>
+  <div id="radarWrap"><canvas id="radar" width="220" height="220"></canvas></div>
+  <div id="speedo">
+    <div id="drift">ДРИФТ!</div>
+    <div id="speedNum">0</div>
+    <div class="sub"><span>КМ/Ч</span><b id="gear">N</b></div>
+    <div id="rpm"><i></i></div>
+  </div>
+  <div id="wep" class="off">
+    <span id="w1" class="on">1 РУКИ</span><span id="w2">2 ПИСТОЛЕТ</span>
+    <span id="w3">3 АВТОМАТ</span><span id="w4">4 AWP</span><span id="w5">5 БИТА</span>
+  </div>
+  <div id="modeHint"></div>
+  <div id="touch">
+    <div class="grp"><button data-k="left">◀</button><button data-k="right">▶</button></div>
+    <div class="grp">
+      <button data-k="fire" class="wide">ОГОНЬ</button>
+      <button data-k="hand" class="wide">РУЧНИК</button>
+      <button data-k="brake">▼</button><button data-k="gas">▲</button>
+    </div>
+  </div>
+</div>
+
+<div id="constr" class="hidden">
+  <div id="cbar"><b>КОНСТРУКТОР v2 (БЕТА)</b> · режим: <b id="cTool">ЛАВОЧКИ</b></div>
+  <div id="cside">
+    <h3>ИНСТРУМЕНТЫ</h3>
+    <div class="ctools">
+      <button data-t="bench" class="on">ЛАВКИ</button>
+      <button data-t="ped">ПЕШИЕ</button>
+      <button data-t="car">ТАЧКИ</button>
+    </div>
+    <div class="cgroup">
+      <div class="clabel">выбрать</div>
+      <div class="crow">
+        <button id="cPrev">◀ ПРЕД</button>
+        <button id="cNext">СЛЕД ▶</button>
+      </div>
+    </div>
+    <div class="cgroup" id="cPathGroup">
+      <div class="clabel">траектория</div>
+      <div class="crow">
+        <button id="cAdd">+ ТОЧКА (G)</button>
+        <button id="cDel">− ТОЧКА (R)</button>
+      </div>
+    </div>
+    <div class="cgroup">
+      <div class="clabel">действия</div>
+      <div class="crow">
+        <button id="cExp">ЭКСПОРТ (X)</button>
+        <button id="cClose">ЗАКРЫТЬ (F2)</button>
+      </div>
+    </div>
+    <div id="chelp">
+      <b>ЛАВКИ:</b> клик — выбрать, <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> двигать, <kbd>Q</kbd><kbd>E</kbd> вращать.<br>
+      <b>ПЕШИЕ / ТАЧКИ:</b> клик — выбрать, <kbd>G</kbd> добавить точку пути, <kbd>R</kbd> удалить.<br>
+      Линии на земле — дефолтные пути. Твои точки — поверх.
+    </div>
+  </div>
+  <div id="cinfo"><b>ОБЪЕКТ</b><span id="cInfo">— кликни по объекту —</span></div>
+  <textarea id="cOut" readonly placeholder="JSON экспорта появится здесь. Скопируй и пришли мне…"></textarea>
+</div>
+
+<div id="intro">
+  <div class="bar top"><span>VECTOR CITY INTERACTIVE</span><span>МИССИИ · ГАРАЖИ · ОРУЖИЕ · ГЕТТО</span></div>
+  <div class="bar bot"><span>БРАУЗЕРНАЯ АРКАДА · THREE.JS</span><span>F2 — КОНСТРУКТОР (БЕТА)</span></div>
+  <div class="in-wrap">
+    <div class="eyebrow">Миссии · угон · пассажир · без копов · гетто</div>
+    <h1>ВЕКТОР‑<em>СИТИ</em></h1>
+    <p class="tag">Оружие 1–5: руки, пистолет, автомат, AWP и БИТА. Никто не умирает с одного удара. В парках жители гуляют по дорожкам, машина заезжает на бордюры и траву. Гетто — со своими уникальными машинами и бандами. F2 — конструктор (бета) с линиями траекторий.</p>
+    <div class="keys">
+      <span class="kc"><kbd>W A S D</kbd> движение</span>
+      <span class="kc"><kbd>МЫШЬ</kbd> камера</span>
+      <span class="kc"><kbd>ПКМ</kbd> прицеливание</span>
+      <span class="kc"><kbd>ЛКМ / SPACE</kbd> огонь</span>
+      <span class="kc"><kbd>1‑5</kbd> оружие</span>
+      <span class="kc"><kbd>E</kbd> сесть / выйти</span>
+      <span class="kc"><kbd>SHIFT</kbd> бег</span>
+      <span class="kc"><kbd>F2</kbd> конструктор</span>
+    </div>
+    <button id="startBtn">ПОЕХАЛИ <span>→</span></button>
+    <div class="enterHint">ИЛИ НАЖМИ ENTER · ЛУЧШЕ ВСЕГО В DESKTOP‑БРАУЗЕРЕ</div>
+  </div>
+</div>
+
+<div id="pause" class="hidden">
+  <div class="card">
+    <h2>ПАУЗА</h2>
+    <p>Курсор возвращён. Продолжишь — мышь снова захватится.</p>
+    <button id="resumeBtn" class="solid">ПРОДОЛЖИТЬ</button>
+    <button id="restartBtn">ЗАНОВО</button>
+  </div>
+</div>
+
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+<script type="module" src="game.js"></script>
+</body>
+</html>
