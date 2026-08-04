@@ -2549,6 +2549,7 @@ function updateVehicles(dt){
     else c.v=Math.max(target,c.v-20*dt);
     if(sig&&sig.col==='red'&&sig.dist<0.8)c.v=Math.min(c.v,0);
     /* РАЗВОРОТ: когда доехали до края и скорость 0 — делаем U-turn */
+    const nearEdge=(c.dir>0&&c.p>c.pMax-0.5)||(c.dir<0&&c.p<c.pMin+0.5);
     if(c.turn>=0){
       c.turn=Math.min(1,c.turn+dt/1.3);
       const e2=c.turn*c.turn*(3-2*c.turn);
@@ -2559,7 +2560,7 @@ function updateVehicles(dt){
       if(c.turn>=1){c.dir=-c.turnOldDir;c.turn=-1;c.latOff=signedLat(c,c.dir);}
     }else{
       c.latOff=signedLat(c,c.dir);
-      if(c.v<0.05&&atEdge){c.turn=0;c.turnOldDir=c.dir;c.turnBaseH=c.heading;}
+      if(c.v<0.05&&nearEdge){c.turn=0;c.turnOldDir=c.dir;c.turnBaseH=c.heading;}
     }
     c.p+=c.v*c.dir*dt;
     c.p=clamp(c.p,c.pMin,c.pMax);
